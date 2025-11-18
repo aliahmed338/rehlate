@@ -1,0 +1,774 @@
+* {
+  padding: 0;
+  margin: 0;
+  direction: rtl;
+}
+
+@font-face {
+  font-family: "LamaSans";
+  src: url("./fonts/LamaSans-Regular.otf") format("opentype");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "LamaSans";
+  src: url("./fonts/LamaSans-MediumExpanded.otf") format("opentype");
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: "LamaSans";
+  src: url("./fonts/LamaSans-BoldExpanded.otf") format("opentype");
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: "LamaSans";
+  src: url("./fonts/LamaSans-BlackExpanded.otf") format("opentype");
+  font-weight: 900;
+}
+
+body {
+  font-family: "LamaSans", sans-serif;
+}
+
+body::selection {
+  background: #fec430; /* white */
+  color: #000; /* black text while selecting */
+}
+
+h1 {
+  font-weight: 900;
+  font-size: 4.2rem;
+}
+
+h2 {
+  color: #191919;
+  font-weight: 500;
+  font-size: 3rem;
+}
+
+@media screen and (max-width: 480px) {
+  h2 {
+    font-size: 1.65rem;
+  }
+}
+
+p {
+  font-weight: 400;
+}
+
+.header {
+  /* Original image dimensions */
+  width: 2028px;
+  height: 1349px;
+
+  /* Display size on the page (what user sees) */
+  max-width: 1521px;
+  max-height: 870px;
+  width: 100vw; /* or use a fixed container width */
+  height: auto;
+  aspect-ratio: 2028 / 1349;
+
+  /* Background setup */
+  background-image: url(./images/vintage-photo.svg);
+
+  background-repeat: no-repeat;
+  background-size: 2028px 1349px; /* real size of the image */
+
+  /* This is the magic part - exact pixel positioning */
+  background-position: -306px -74px;
+
+  /* Optional: if you want it centered horizontally when screen is smaller */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  margin-inline: 9rem;
+  padding-block-start: 2.5rem;
+  color: white;
+}
+
+.navbar > .logo {
+  width: 300px;
+}
+
+.navbar > .logo p {
+  font-weight: 900;
+  font-size: 1.9rem;
+  cursor: pointer;
+  transition: color 1s ease;
+}
+
+.navbar > p:hover {
+  color: #fec430;
+}
+
+.navbar > p span {
+  font-weight: 700;
+  color: #fec430;
+  cursor: pointer;
+}
+
+.youtube-slag {
+  display: flex;
+  gap: 12px;
+}
+
+.navbar ul {
+  display: flex;
+  margin-inline-end: 4rem;
+  gap: 44px;
+}
+
+.navbar ul li {
+  font-size: 1.25rem;
+  list-style-type: none;
+  transition: color 1s ease;
+  cursor: pointer;
+}
+
+.navbar ul li:hover {
+  color: #fec430;
+}
+
+.nav-toggle {
+  display: none;
+}
+.nav-toggle-label {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+}
+.nav-toggle-label span {
+  width: 30px;
+  height: 3px;
+  background: white;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+.youtube-slag {
+  transition: color 1s ease;
+  cursor: pointer;
+}
+
+.youtube-slag .youtube-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  border-radius: 15px;
+  width: 42px;
+  height: 30px;
+}
+
+.youtube-slag:hover {
+  color: #f92e13;
+}
+
+.youtube-slag .youtube-icon img {
+  width: 14px;
+  height: 13px;
+}
+
+.youtube-slag > p {
+  font-weight: 900;
+  font-size: 1.25rem;
+}
+
+.header-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 182px;
+  color: white;
+}
+
+.header-content p {
+  font-size: 1.5rem;
+  line-height: 2.5rem;
+  text-align: center;
+  margin-block-start: 1.75rem;
+  margin-block-end: 2.25rem;
+}
+
+.header-content button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #fec430;
+  color: #191919;
+  font-size: 1.125rem;
+  font-weight: 900;
+  padding-inline-end: 2rem;
+  padding-inline-start: 2.5rem;
+  padding-block: 0.25rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: color 1s ease, background-color 1s ease;
+}
+
+.header-content button:hover {
+  background-color: #191919;
+  color: white;
+}
+
+.header-content button img {
+  padding: 12px;
+  border-radius: 50rem;
+}
+
+.arrow {
+  position: relative;
+  right: 10rem;
+  bottom: 1rem;
+}
+
+.mouse {
+  margin-top: -8rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.mouse img {
+  margin-top: -2rem;
+}
+
+@media screen and (max-width: 768px) {
+  .header-content h1 {
+    font-size: 3.5rem;
+  }
+
+  .navbar {
+    margin-inline: 5rem;
+    position: relative;
+  }
+
+  .navbar ul {
+    display: block;
+    position: absolute;
+    top: 6rem;
+    background-color: white;
+    width: 100%;
+    color: #191919;
+    border-radius: 1rem;
+  }
+
+  .navbar ul li {
+    padding: 1rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .header-content h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .arrow {
+    right: 8rem;
+    bottom: 2rem;
+  }
+  .navbar {
+    margin-inline: 1rem;
+  }
+  .navbar > .logo p {
+    font-size: 1.25rem;
+  }
+}
+
+.opptions {
+  margin-inline: 4rem;
+  margin-block: 7.5rem;
+}
+
+.opptions > p {
+  color: #a5a5a5;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.countries {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 28px;
+}
+
+.country {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  height: 600px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.country .country-content {
+  background-color: white;
+  margin-bottom: 4.5rem;
+  padding-inline: 1.7rem;
+  padding-block: 1.5rem;
+  width: 100%;
+  margin-inline: 1.75rem;
+  border-radius: 1.25rem;
+  transition: background-color 0.5s ease;
+}
+
+.country .country-content:hover {
+  background-color: #ffe7ac;
+}
+
+.country-content p {
+  color: #191919;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.country-content span {
+  color: #797979;
+  font-size: 1.125rem;
+}
+
+.istanbul {
+  background-image: url("./images/istanbul-img.svg");
+}
+
+.dubai {
+  background-image: url("./images/dubai-img.svg");
+}
+
+.cairo {
+  background-image: url("./images/cairo-img.svg");
+}
+
+.riyadh {
+  background-image: url("./images/riyadh-img\ \(1\).svg");
+}
+
+@media screen and (max-width: 480px) {
+  .opptions {
+    margin-inline: 1rem;
+    margin-block: 4rem;
+  }
+  .countries {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 28px;
+  }
+}
+
+.services {
+  margin-inline: 4rem;
+  margin-block-end: 7.5rem;
+}
+
+.services-header {
+  text-align: center;
+}
+
+.services-header p {
+  color: #a5a5a5;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.services-content {
+  background-color: #f1effd;
+  padding-inline: 1.7rem;
+  margin-top: 3rem;
+  position: relative;
+  border-radius: 1.5rem;
+}
+
+.service-arrow {
+  position: absolute;
+  top: -0.25rem;
+  left: 36rem;
+}
+
+.services-info {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-inline: 8rem;
+  padding-block: 6rem;
+}
+
+.service {
+  text-align: center;
+}
+
+.service h3 {
+  color: #191919;
+  padding-block-start: 2rem;
+  padding-block-end: 0.5rem;
+}
+
+.service p {
+  color: #4c4c4c;
+}
+
+@media screen and (max-width: 480px) {
+  .services-header {
+    margin-block-start: 8rem;
+  }
+  .services {
+    margin-inline: 1rem;
+    margin-block: 4rem;
+  }
+  .services-info {
+    justify-content: center;
+    padding-inline: 4rem;
+    padding-block: 2rem;
+  }
+}
+
+.plans {
+  margin-inline: 4rem;
+  margin-block-end: 7.5rem;
+}
+
+.plans > p {
+  color: #a5a5a5;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.plans-content {
+  display: flex;
+  align-items: start;
+  gap: 3rem;
+  margin-block-start: 6rem;
+}
+
+.plan {
+  background-color: #ffe7ac;
+  color: #191919;
+  width: 410px;
+  padding-inline: 33px;
+  padding-block: 48px;
+  box-shadow: 10px 10px 0px 0px black;
+  border: 2px solid #191919;
+  border-radius: 1.5rem;
+  cursor: pointer;
+  transition: padding 1s ease;
+}
+
+.plan:hover {
+  padding-inline: 1.5rem;
+  padding-block: 2rem;
+}
+
+.plan.purple {
+  background-color: #46368b;
+  color: white;
+  margin-top: -3rem;
+}
+
+.plan p {
+  font-weight: 500;
+  font-size: 1.4rem;
+}
+
+.plan span {
+  font-weight: 900;
+  font-size: 2.25rem;
+}
+
+.plan-space {
+  margin-block: 1rem;
+}
+
+.plan-line {
+  padding-block-end: 2rem;
+  margin-block-end: 2rem;
+  border-bottom: 1px solid #4c4c4c;
+}
+
+.plan ul {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.plan ul li {
+  list-style-type: none;
+  font-weight: 500;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.plan button {
+  background-color: transparent;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #191919;
+  gap: 0.75rem;
+  color: #191919;
+  font-size: 1.125rem;
+  font-weight: 900;
+  padding-block: 1rem;
+  border-radius: 12px;
+  margin-top: 8rem;
+  cursor: pointer;
+}
+
+.purple button {
+  border: 1px solid white;
+  color: white;
+}
+
+@media screen and (max-width: 768px) {
+  .plan.purple {
+    margin-top: 0rem;
+  }
+  .plans-content {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .plans {
+    margin-inline: 1rem;
+    margin-block-end: 4rem;
+  }
+}
+
+.customer {
+  margin-inline: 4rem;
+  margin-block-end: 7.5rem;
+  position: relative;
+}
+
+.customer > img {
+  position: absolute;
+  left: 14rem;
+  top: 5rem;
+}
+
+.customer-header {
+  text-align: center;
+  margin-block-end: 3.75rem;
+}
+
+.customer-header > p {
+  color: #a5a5a5;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.customer-cards {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.customer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  background-color: #f1effd;
+  padding-block: 2rem;
+  padding-inline: 1.5rem;
+  border-radius: 1.5rem;
+  transition: background-color 1s ease;
+}
+
+.customer-card:hover {
+  background-color: #ffe7ac;
+}
+
+.customer-card img {
+  width: fit-content;
+}
+
+.customer-card > p {
+  color: #4c4c4c;
+  font-weight: 500;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.customer-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.customer-info p {
+  color: #191919;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+@media screen and (max-width: 768px) {
+  .customer-cards {
+    flex-wrap: wrap;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .customer {
+    margin-inline: 1rem;
+    margin-block-end: 4rem;
+  }
+}
+
+.contact {
+  margin-inline: 4rem;
+  margin-block-end: 7.5rem;
+}
+
+.contact-header > p {
+  color: #a5a5a5;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.contact-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4rem;
+  align-items: center;
+  margin-block-start: 4rem;
+}
+
+.contact-content .form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background-color: #ffe7ac;
+  color: #191919;
+  width: 650px;
+  padding-inline: 33px;
+  padding-block: 64px;
+  box-shadow: 10px 10px 0px 0px black;
+  border-radius: 1.5rem;
+  border: 2px solid #191919;
+  font-size: 1.5rem;
+}
+
+.contact-content .form div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.contact-content .form input {
+  width: 100%;
+  padding-inline-start: 0.5rem;
+  padding-block: 1rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid #191919;
+  font-size: 1rem;
+}
+
+.contact-content .form button {
+  background-color: black;
+  width: 40%;
+  color: white;
+  padding-inline-start: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  padding-block: 1rem;
+  border-radius: 12px;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+
+.contact-info {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.contact-info div h4 {
+  margin-bottom: 0.5rem;
+}
+
+.contact-info div p {
+  color: #4c4c4c;
+  line-height: 1.75rem;
+  font-size: 1.125rem;
+}
+
+@media screen and (max-width: 480px) {
+  .contact {
+    margin-inline: 1rem;
+    margin-block-end: 4rem;
+  }
+}
+
+footer {
+  color: white;
+  background-color: #191919;
+  padding-inline: 4rem;
+  padding-block-start: 6rem;
+}
+
+.footer-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 4rem;
+  border-bottom: 1px solid #4c4c4c;
+}
+
+.footer-info h4 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-block-end: 1.75rem;
+}
+
+.footer-info p {
+  color: #797979;
+  font-size: 1rem;
+  line-height: 2rem;
+}
+
+.footer-info span {
+  display: inline;
+  font-weight: 700;
+  color: #fec430;
+}
+
+.footer-contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1rem;
+}
+
+.footer-contact p span {
+  color: #fec430;
+  font-weight: 700;
+}
+
+.social-media img {
+  cursor: pointer;
+}
+
+@media screen and (max-width: 480px) {
+  .footer {
+    margin-inline: 1rem;
+    margin-block-end: 4rem;
+  }
+
+  .social-media img {
+    display: inline;
+  }
+}
